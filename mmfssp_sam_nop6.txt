@@ -1,0 +1,1225 @@
+ERROR: Unable to locate a modulefile for 'lua/5.3.5'
+   Resolving package versions...
+      Compat entries added for 
+  No Changes to `~/SAM/Jexpresso/Project.toml`
+  No Changes to `~/SAM/Jexpresso/Manifest.toml`
+Precompiling project...
+  11078.7 ms  ? Jexpresso
+┌ Info: MPI implementation identified
+│   libmpi = "libmpi"
+│   version_string = "Open MPI v4.1.2, package: Open MPI root@borah-hn001 Distribution, ident: 4.1.2, repo rev: v4.1.2, Nov 24, 2021\0"
+│   impl = "OpenMPI"
+│   version = v"4.1.2"
+└   abi = "OpenMPI"
+┌ Info: MPIPreferences unchanged
+│   binary = "system"
+│   libmpi = "libmpi"
+│   abi = "OpenMPI"
+│   mpiexec = "mpiexec"
+│   preloads = Any[]
+└   preloads_env_switch = nothing
+Precompiling project...
+  10912.4 ms  ? Jexpresso
+[34m #--------------------------------------------------------------------------------
+[39m[34m # Welcome to [31mjexpresso
+[34m[39m[34m # A Julia code to solve conservation laws with continuous spectral elements
+[39m[34m #--------------------------------------------------------------------------------
+[39m[32m # Read inputs dict from /bsuhome/olayemiadeyemi/SAM/Jexpresso/problems/equations/CompEuler/ref_MMF_SSP_sam/user_inputs.jl ... 
+[39m[33m┌[0m[33m──────────────────────[0m[33m┬[0m[33m──────────────────────────────────[0m[33m┐[0m
+[33m│[0m[1m                 Keys [0m[33m│[0m[1m                           Values [0m[33m│[0m
+[33m│[0m[90m               Symbol [0m[33m│[0m[90m                              Any [0m[33m│[0m
+[33m├[0m[33m──────────────────────[0m[33m┼[0m[33m──────────────────────────────────[0m[33m┤[0m
+[33m│[0m        SOL_VARS_TYPE [33m│[0m                           PERT() [33m│[0m
+[33m│[0m              a_mount [33m│[0m                          10000.0 [33m│[0m
+[33m│[0m              c_mount [33m│[0m                              0.0 [33m│[0m
+[33m│[0m                 case [33m│[0m                              rtb [33m│[0m
+[33m│[0m diagnostics_at_times [33m│[0m                0.0:600.0:86400.0 [33m│[0m
+[33m│[0m          filter_type [33m│[0m                              erf [33m│[0m
+[33m│[0m        gmsh_filename [33m│[0m ./meshes/gmsh_grids/MMFSSP_6.msh [33m│[0m
+[33m│[0m              h_mount [33m│[0m                            100.0 [33m│[0m
+[33m│[0m  interpolation_nodes [33m│[0m                              lgl [33m│[0m
+[33m│[0m      ivisc_equations [33m│[0m                        [2, 3, 4] [33m│[0m
+[33m│[0m              lfilter [33m│[0m                             true [33m│[0m
+[33m│[0m               lmoist [33m│[0m                             true [33m│[0m
+[33m│[0m         loutput_pert [33m│[0m                             true [33m│[0m
+[33m│[0m    loverwrite_output [33m│[0m                             true [33m│[0m
+[33m│[0m              lprecip [33m│[0m                             true [33m│[0m
+[33m│[0m          ⋮           [33m│[0m                ⋮                 [33m│[0m
+[33m└[0m[33m──────────────────────[0m[33m┴[0m[33m──────────────────────────────────[0m[33m┘[0m
+[36m                                            18 rows omitted[0m
+[32m # Read inputs dict from /bsuhome/olayemiadeyemi/SAM/Jexpresso/problems/equations/CompEuler/ref_MMF_SSP_sam/user_inputs.jl ... DONE
+[39m # Read gmsh grid and populate with high-order points 
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+Info    : Reading './meshes/gmsh_grids/MMFSSP_6.msh'...
+Info    : 9 entities
+Info    : 574 nodes
+Info    : 630 elements
+Info    : Done reading './meshes/gmsh_grids/MMFSSP_6.msh'
+ # GMSH LINEAR GRID PROPERTIES
+ # N. Global points         : 1006
+ # N. Global elements       : 520
+ # N. Global edges          : 1478
+ # N. Global faces          : 520
+ # GMSH LINEAR GRID PROPERTIES ...................... END
+ # GMSH HIGH-ORDER GRID PROPERTIES
+ # GMSH HIGH-ORDER GRID PROPERTIES ...................... END
+ # Compute LGL nodes ........................
+ # ξ, ω =:  -1.0 0.047619047619047616
+ # ξ, ω =:  -0.830223896278567 0.2768260473615659
+ # ξ, ω =:  -0.46884879347071423 0.4317453812098626
+ # ξ, ω =:  0.0 0.4876190476190476
+ # ξ, ω =:  0.46884879347071423 0.4317453812098626
+ # ξ, ω =:  0.830223896278567 0.2768260473615659
+ # ξ, ω =:  1.0 0.047619047619047616
+ # Compute LGL nodes ........................ DONE
+ # POPULATE GRID with SPECTRAL NODES ............................ 
+ # POPULATE GRID with SPECTRAL NODES ............................ EDGES
+ # POPULATE GRID with SPECTRAL NODES ............................ EDGES DONE
+ # POPULATE GRID with SPECTRAL NODES ............................ FACES
+ # POPULATE GRID with SPECTRAL NODES ............................ FACES DONE
+ # POPULATE GRID with SPECTRAL NODES ............................ DONE
+ # Read gmsh grid and populate with high-order points ........................ DONE
+ # 
+ # ELEMENT SIZES:
+ #   The smallest element has size: 599.9999999964712 and effective resolution 99.99999999941186
+ #   The biggest  element has size: 600.0000000056498 and effective resolution 100.00000000094163
+ # 
+ # Compute LGL nodes ........................
+ # ξ, ω =:  -1.0 0.047619047619047616
+ # ξ, ω =:  -0.830223896278567 0.2768260473615659
+ # ξ, ω =:  -0.46884879347071423 0.4317453812098626
+ # ξ, ω =:  0.0 0.4876190476190476
+ # ξ, ω =:  0.46884879347071423 0.4317453812098626
+ # ξ, ω =:  0.830223896278567 0.2768260473615659
+ # ξ, ω =:  1.0 0.047619047619047616
+ # Compute LGL nodes ........................ DONE
+ # Compute LG nodes ........................
+ # ξ, ω =:  -0.9491079123427585 0.1294849661688699
+ # ξ, ω =:  -0.7415311855993945 0.27970539148927653
+ # ξ, ω =:  -0.4058451513773972 0.38183005050511903
+ # ξ, ω =:  0.0 0.4179591836734694
+ # ξ, ω =:  0.4058451513773972 0.38183005050511903
+ # ξ, ω =:  0.7415311855993945 0.27970539148927653
+ # ξ, ω =:  0.9491079123427585 0.1294849661688699
+ # Compute LG nodes ........................ DONE
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ......
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info:  Build interpolation bases ...... END
+[ Info: Legendre filter
+[ Info: erf filtering on
+[ Info: Legendre filter
+[ Info: erf filtering on
+[ Info:  Build metrics ......
+  4.485166 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.504853 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.524060 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.499041 seconds (4.29 M allocations: 210.247 MiB, 99.82% compilation time)
+  4.548074 seconds (4.29 M allocations: 210.181 MiB, 99.82% compilation time)
+  4.529009 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.524623 seconds (4.30 M allocations: 210.772 MiB, 99.81% compilation time)
+  4.502436 seconds (4.30 M allocations: 210.774 MiB, 99.81% compilation time)
+  4.549154 seconds (4.30 M allocations: 210.778 MiB, 99.82% compilation time)
+  4.499817 seconds (4.30 M allocations: 210.769 MiB, 99.81% compilation time)
+  4.538794 seconds (4.30 M allocations: 210.771 MiB, 99.81% compilation time)
+  4.536199 seconds (4.30 M allocations: 210.772 MiB, 99.81% compilation time)
+  4.566177 seconds (4.30 M allocations: 210.710 MiB, 99.82% compilation time)
+  4.535549 seconds (4.30 M allocations: 210.646 MiB, 99.83% compilation time)
+  4.526357 seconds (4.29 M allocations: 210.243 MiB, 99.81% compilation time)
+  4.535655 seconds (4.30 M allocations: 210.708 MiB, 99.81% compilation time)
+  4.518598 seconds (4.29 M allocations: 210.243 MiB, 99.81% compilation time)
+  4.549232 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.509727 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.538084 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.594002 seconds (4.30 M allocations: 210.647 MiB, 99.82% compilation time)
+  4.506714 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.537652 seconds (4.29 M allocations: 210.118 MiB, 99.83% compilation time)
+  4.527007 seconds (4.29 M allocations: 210.247 MiB, 99.81% compilation time)
+  4.567463 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.564899 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.517187 seconds (4.29 M allocations: 210.118 MiB, 99.83% compilation time)
+  4.586615 seconds (4.30 M allocations: 210.648 MiB, 99.82% compilation time)
+  4.520639 seconds (4.30 M allocations: 210.771 MiB, 99.81% compilation time)
+  4.503052 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.539904 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.512802 seconds (4.30 M allocations: 210.771 MiB, 99.81% compilation time)
+  4.537206 seconds (4.30 M allocations: 210.771 MiB, 99.81% compilation time)
+  4.532416 seconds (4.30 M allocations: 210.771 MiB, 99.81% compilation time)
+  4.531391 seconds (4.30 M allocations: 210.712 MiB, 99.82% compilation time)
+  4.523989 seconds (4.30 M allocations: 210.657 MiB, 99.83% compilation time)
+  4.525537 seconds (4.30 M allocations: 210.773 MiB, 99.81% compilation time)
+  4.606161 seconds (4.30 M allocations: 210.778 MiB, 99.82% compilation time)
+  4.579617 seconds (4.29 M allocations: 210.243 MiB, 99.82% compilation time)
+  4.557355 seconds (4.30 M allocations: 210.772 MiB, 99.81% compilation time)
+  4.558794 seconds (4.30 M allocations: 210.771 MiB, 99.81% compilation time)
+  4.559582 seconds (4.29 M allocations: 210.504 MiB, 99.84% compilation time)
+  4.522804 seconds (4.30 M allocations: 210.774 MiB, 99.81% compilation time)
+  4.533529 seconds (4.30 M allocations: 210.771 MiB, 99.81% compilation time)
+  4.539872 seconds (4.30 M allocations: 210.769 MiB, 99.82% compilation time)
+  4.559966 seconds (4.30 M allocations: 210.769 MiB, 99.82% compilation time)
+  4.629978 seconds (4.30 M allocations: 210.777 MiB, 99.82% compilation time)
+[ Info:  Build metrics ...... END
+[ Info:  Build periodicity infrastructure ......
+[ Info:  Matrix wrapper ......
+  4.783534 seconds (4.30 M allocations: 210.769 MiB, 99.82% compilation time)
+  0.069633 seconds (57.57 k allocations: 2.964 MiB, 96.79% compilation time)
+  0.070733 seconds (57.57 k allocations: 2.964 MiB, 96.87% compilation time)
+  0.070012 seconds (57.57 k allocations: 2.964 MiB, 96.83% compilation time)
+  0.069788 seconds (57.57 k allocations: 2.964 MiB, 96.81% compilation time)
+  0.070462 seconds (57.57 k allocations: 2.964 MiB, 96.85% compilation time)
+  0.069759 seconds (57.57 k allocations: 2.964 MiB, 96.80% compilation time)
+  0.071774 seconds (57.57 k allocations: 2.964 MiB, 96.90% compilation time)
+  0.071144 seconds (57.57 k allocations: 2.964 MiB, 96.90% compilation time)
+  0.071869 seconds (57.57 k allocations: 2.964 MiB, 96.89% compilation time)
+  0.071242 seconds (57.57 k allocations: 2.964 MiB, 96.89% compilation time)
+  0.071005 seconds (57.57 k allocations: 2.964 MiB, 96.87% compilation time)
+  0.072025 seconds (57.57 k allocations: 2.964 MiB, 96.92% compilation time)
+  0.070709 seconds (57.57 k allocations: 2.964 MiB, 96.85% compilation time)
+  0.070105 seconds (57.57 k allocations: 2.964 MiB, 97.09% compilation time)
+  0.071040 seconds (57.57 k allocations: 2.964 MiB, 96.88% compilation time)
+  0.070662 seconds (57.57 k allocations: 2.964 MiB, 96.86% compilation time)
+  0.069997 seconds (57.57 k allocations: 2.964 MiB, 96.82% compilation time)
+  0.071430 seconds (57.57 k allocations: 2.964 MiB, 96.91% compilation time)
+  0.070580 seconds (57.57 k allocations: 2.964 MiB, 96.84% compilation time)
+  0.069509 seconds (57.57 k allocations: 2.964 MiB, 96.82% compilation time)
+  0.070110 seconds (57.57 k allocations: 2.964 MiB, 97.11% compilation time)
+  0.069904 seconds (57.57 k allocations: 2.964 MiB, 96.80% compilation time)
+  0.070159 seconds (57.57 k allocations: 2.964 MiB, 96.84% compilation time)
+  0.139625 seconds (57.57 k allocations: 2.964 MiB, 49.26% gc time, 98.55% compilation time)
+  0.069815 seconds (57.57 k allocations: 2.964 MiB, 96.83% compilation time)
+  0.069411 seconds (57.57 k allocations: 2.964 MiB, 96.80% compilation time)
+  0.069591 seconds (57.57 k allocations: 2.964 MiB, 96.82% compilation time)
+  0.070107 seconds (57.57 k allocations: 2.964 MiB, 96.85% compilation time)
+  0.069523 seconds (57.57 k allocations: 2.964 MiB, 97.10% compilation time)
+  0.069727 seconds (57.57 k allocations: 2.964 MiB, 96.82% compilation time)
+  0.069987 seconds (57.57 k allocations: 2.964 MiB, 96.82% compilation time)
+  0.070762 seconds (57.57 k allocations: 2.964 MiB, 96.83% compilation time)
+  0.069511 seconds (57.57 k allocations: 2.964 MiB, 97.08% compilation time)
+  0.070072 seconds (57.57 k allocations: 2.964 MiB, 96.82% compilation time)
+  0.070391 seconds (57.57 k allocations: 2.964 MiB, 96.83% compilation time)
+  0.069194 seconds (57.57 k allocations: 2.964 MiB, 97.07% compilation time)
+  0.069727 seconds (57.57 k allocations: 2.964 MiB, 96.82% compilation time)
+  0.069950 seconds (57.57 k allocations: 2.964 MiB, 96.81% compilation time)
+  0.069229 seconds (57.57 k allocations: 2.964 MiB, 97.35% compilation time)
+  0.070548 seconds (57.57 k allocations: 2.964 MiB, 96.85% compilation time)
+  0.070231 seconds (57.57 k allocations: 2.964 MiB, 96.84% compilation time)
+  0.070854 seconds (57.57 k allocations: 2.964 MiB, 96.86% compilation time)
+  0.070904 seconds (57.57 k allocations: 2.964 MiB, 96.87% compilation time)
+  0.070650 seconds (57.57 k allocations: 2.964 MiB, 96.84% compilation time)
+  0.070412 seconds (57.57 k allocations: 2.964 MiB, 96.84% compilation time)
+  0.070445 seconds (57.57 k allocations: 2.964 MiB, 96.85% compilation time)
+  0.071192 seconds (57.57 k allocations: 2.964 MiB, 96.87% compilation time)
+  0.073020 seconds (57.57 k allocations: 2.964 MiB, 96.69% compilation time)
+  0.062529 seconds (38 allocations: 1.656 KiB)
+  0.062478 seconds (38 allocations: 1.656 KiB)
+  0.062511 seconds (42 allocations: 1.812 KiB)
+  0.062505 seconds (46 allocations: 2.031 KiB)
+  0.062483 seconds (42 allocations: 1.812 KiB)
+  0.062472 seconds (38 allocations: 1.656 KiB)
+  0.062508 seconds (42 allocations: 1.812 KiB)
+  0.062489 seconds (42 allocations: 1.812 KiB)
+  0.062501 seconds (38 allocations: 1.656 KiB)
+  0.062479 seconds (42 allocations: 1.812 KiB)
+  0.062453 seconds (38 allocations: 1.656 KiB)
+  0.062516 seconds (30 allocations: 1.281 KiB)
+  0.062478 seconds (52 allocations: 2.906 KiB)
+  0.062517 seconds (38 allocations: 1.656 KiB)
+  0.062524 seconds (30 allocations: 1.281 KiB)
+  0.062497 seconds (38 allocations: 1.656 KiB)
+  0.062479 seconds (38 allocations: 1.656 KiB)
+  0.062529 seconds (38 allocations: 1.656 KiB)
+  0.062508 seconds (38 allocations: 1.656 KiB)
+  0.062497 seconds (46 allocations: 2.031 KiB)
+  0.001566 seconds (42 allocations: 1.812 KiB)
+  0.062514 seconds (34 allocations: 1.438 KiB)
+  0.062505 seconds (46 allocations: 2.031 KiB)
+  0.062491 seconds (38 allocations: 1.656 KiB)
+  0.062496 seconds (38 allocations: 1.656 KiB)
+  0.062488 seconds (38 allocations: 1.656 KiB)
+  0.062497 seconds (42 allocations: 1.812 KiB)
+  0.062472 seconds (38 allocations: 1.656 KiB)
+  0.062478 seconds (34 allocations: 1.438 KiB)
+  0.062513 seconds (30 allocations: 1.281 KiB)
+  0.062522 seconds (34 allocations: 1.438 KiB)
+  0.062474 seconds (38 allocations: 1.656 KiB)
+  0.062460 seconds (38 allocations: 1.656 KiB)
+  0.062483 seconds (38 allocations: 1.656 KiB)
+  0.062481 seconds (30 allocations: 1.281 KiB)
+  0.062518 seconds (42 allocations: 1.812 KiB)
+  0.062479 seconds (34 allocations: 1.438 KiB)
+  0.062521 seconds (26 allocations: 1.062 KiB)
+  0.062489 seconds (38 allocations: 1.656 KiB)
+  0.062523 seconds (38 allocations: 1.656 KiB)
+  0.062503 seconds (42 allocations: 1.812 KiB)
+  0.062484 seconds (34 allocations: 1.438 KiB)
+  0.062492 seconds (46 allocations: 2.031 KiB)
+  0.062492 seconds (34 allocations: 1.438 KiB)
+  0.062445 seconds (42 allocations: 1.812 KiB)
+  0.062499 seconds (42 allocations: 1.812 KiB)
+  0.062492 seconds (34 allocations: 1.438 KiB)
+  0.062479 seconds (38 allocations: 1.656 KiB)
+[ Info:  Matrix wrapper ...... END
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ 
+[ Info: (5971.907008995574, 3406.2029407473733)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info:  Params_setup ..................................
+[ Info: (60578.60841301346, 44319.22563651361)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (22220.876610616644, 13881.93573989364)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (7908.857379518352, 4954.188349005907)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (37618.546822407516, 26648.476797836356)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (87173.3040609681, 65309.370231356836)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (48014.95844929125, 34591.62396773832)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (65309.37023142124, 48014.95844938435)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (4109.206557994551, 3098.298673)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (100000.00000000001, 75604.36331095762)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (51942.818780339185, 37618.54682230709)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (34591.6239678682, 22220.876610640677)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (29101.753949836617, 15259.997869177601)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (26648.476797889474, 20232.150203057947)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (100000.00000000001, 75604.36331087947)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (18423.070839762684, 12642.578583750097)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (37618.546822273616, 26648.476797730043)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (5440.172522997798, 3406.202940749494)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (31755.69915793946, 20232.150202947716)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (87173.3040610137, 65309.37023150708)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (7200.589605537083, 4954.1883490092005)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (12642.578583834204, 8684.33039529482)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (15259.997869177601, 9533.232797939196)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (18423.070839822387, 12642.578583792152)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (75604.36331098886, 60578.60841291572)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (65309.370231356836, 44319.225636216936)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (100000.00000000001, 81236.92280912562)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (100000.00000000001, 81236.92280926924)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (7908.857379505307, 4954.188349002615)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (12642.578583792152, 9533.232797995877)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (51942.81878013762, 37618.546822072756)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (29101.75395009298, 20232.150202969016)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (81236.92280915171, 56112.79626976053)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (51942.81878022399, 34591.62396803058)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (4954.18834901414, 3742.2944990019364)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (11510.623641975066, 7200.589605505256)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (4509.847818998416, 3098.298673)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (12642.578583708024, 8684.330395223737)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (9533.232798056706, 6553.822682017872)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (7908.857379485743, 4509.847818995591)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (44319.225636447685, 29101.75394989247)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (8684.33039520795, 4509.847818991336)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (70314.82829580789, 48014.95844960159)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (18423.07083970302, 11510.623641961969)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (22220.87661080873, 16769.6301970136)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (9533.232797967537, 6553.822681977344)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (4954.188349007557, 3098.298673)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+[ Info: (24357.560725432973, 13881.935739953697)
+[ Info:  Initialize fields for 3D CompEuler with θ equation ........................ DONE 
+ # Build arrays and params ................................ 
+┌ Info:  
+│   inputs[:ode_solver] = SSPRK33(; stage_limiter! = trivial_limiter!, step_limiter! = trivial_limiter!, thread = static(false),)
+│   inputs[:tinit] = 0.0
+│   inputs[:tend] = 86400.0
+└   inputs[:Δt] = 0.05
+ # Build arrays and params ................................ DONE
+[ Info:  Params_setup .................................. END
+ # Solving ODE  ................................ 
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+┌ Warning: Using arrays or dicts to store parameters of different types can hurt performance.
+│ Consider using tuples instead.
+└ @ SciMLBase ~/.julia/packages/SciMLBase/wfZCo/src/performance_warnings.jl:33
+ # Write initial condition to Main.Jexpresso.VTK .........
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter0.vtu at t=0.0 s... DONE
+ # Write initial condition to Main.Jexpresso.VTK ......... END
+ #  t=600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter1.vtu at t=600.0 s... DONE
+ #  t=1200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter2.vtu at t=1200.0 s... DONE
+ #  t=1800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter3.vtu at t=1800.0 s... DONE
+ #  t=2400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter4.vtu at t=2400.0 s... DONE
+ #  t=3000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter5.vtu at t=3000.0 s... DONE
+ #  t=3600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter6.vtu at t=3600.0 s... DONE
+ #  t=4200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter7.vtu at t=4200.0 s... DONE
+ #  t=4800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter8.vtu at t=4800.0 s... DONE
+ #  t=5400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter9.vtu at t=5400.0 s... DONE
+ #  t=6000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter10.vtu at t=6000.0 s... DONE
+ #  t=6600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter11.vtu at t=6600.0 s... DONE
+ #  t=7200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter12.vtu at t=7200.0 s... DONE
+ #  t=7800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter13.vtu at t=7800.0 s... DONE
+ #  t=8400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter14.vtu at t=8400.0 s... DONE
+ #  t=9000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter15.vtu at t=9000.0 s... DONE
+ #  t=9600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter16.vtu at t=9600.0 s... DONE
+ #  t=10200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter17.vtu at t=10200.0 s... DONE
+ #  t=10800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter18.vtu at t=10800.0 s... DONE
+ #  t=11400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter19.vtu at t=11400.0 s... DONE
+ #  t=12000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter20.vtu at t=12000.0 s... DONE
+ #  t=12600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter21.vtu at t=12600.0 s... DONE
+ #  t=13200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter22.vtu at t=13200.0 s... DONE
+ #  t=13800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter23.vtu at t=13800.0 s... DONE
+ #  t=14400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter24.vtu at t=14400.0 s... DONE
+ #  t=15000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter25.vtu at t=15000.0 s... DONE
+ #  t=15600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter26.vtu at t=15600.0 s... DONE
+ #  t=16200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter27.vtu at t=16200.0 s... DONE
+ #  t=16800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter28.vtu at t=16800.0 s... DONE
+ #  t=17400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter29.vtu at t=17400.0 s... DONE
+ #  t=18000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter30.vtu at t=18000.0 s... DONE
+ #  t=18600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter31.vtu at t=18600.0 s... DONE
+ #  t=19200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter32.vtu at t=19200.0 s... DONE
+ #  t=19800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter33.vtu at t=19800.0 s... DONE
+ #  t=20400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter34.vtu at t=20400.0 s... DONE
+ #  t=21000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter35.vtu at t=21000.0 s... DONE
+ #  t=21600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter36.vtu at t=21600.0 s... DONE
+ #  t=22200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter37.vtu at t=22200.0 s... DONE
+ #  t=22800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter38.vtu at t=22800.0 s... DONE
+ #  t=23400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter39.vtu at t=23400.0 s... DONE
+ #  t=24000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter40.vtu at t=24000.0 s... DONE
+ #  t=24600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter41.vtu at t=24600.0 s... DONE
+ #  t=25200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter42.vtu at t=25200.0 s... DONE
+ #  t=25800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter43.vtu at t=25800.0 s... DONE
+ #  t=26400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter44.vtu at t=26400.0 s... DONE
+ #  t=27000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter45.vtu at t=27000.0 s... DONE
+ #  t=27600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter46.vtu at t=27600.0 s... DONE
+ #  t=28200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter47.vtu at t=28200.0 s... DONE
+ #  t=28800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter48.vtu at t=28800.0 s... DONE
+ #  t=29400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter49.vtu at t=29400.0 s... DONE
+ #  t=30000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter50.vtu at t=30000.0 s... DONE
+ #  t=30600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter51.vtu at t=30600.0 s... DONE
+ #  t=31200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter52.vtu at t=31200.0 s... DONE
+ #  t=31800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter53.vtu at t=31800.0 s... DONE
+ #  t=32400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter54.vtu at t=32400.0 s... DONE
+ #  t=33000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter55.vtu at t=33000.0 s... DONE
+ #  t=33600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter56.vtu at t=33600.0 s... DONE
+ #  t=34200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter57.vtu at t=34200.0 s... DONE
+ #  t=34800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter58.vtu at t=34800.0 s... DONE
+ #  t=35400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter59.vtu at t=35400.0 s... DONE
+ #  t=36000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter60.vtu at t=36000.0 s... DONE
+ #  t=36600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter61.vtu at t=36600.0 s... DONE
+ #  t=37200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter62.vtu at t=37200.0 s... DONE
+ #  t=37800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter63.vtu at t=37800.0 s... DONE
+ #  t=38400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter64.vtu at t=38400.0 s... DONE
+ #  t=39000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter65.vtu at t=39000.0 s... DONE
+ #  t=39600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter66.vtu at t=39600.0 s... DONE
+ #  t=40200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter67.vtu at t=40200.0 s... DONE
+ #  t=40800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter68.vtu at t=40800.0 s... DONE
+ #  t=41400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter69.vtu at t=41400.0 s... DONE
+ #  t=42000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter70.vtu at t=42000.0 s... DONE
+ #  t=42600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter71.vtu at t=42600.0 s... DONE
+ #  t=43200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter72.vtu at t=43200.0 s... DONE
+ #  t=43800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter73.vtu at t=43800.0 s... DONE
+ #  t=44400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter74.vtu at t=44400.0 s... DONE
+ #  t=45000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter75.vtu at t=45000.0 s... DONE
+ #  t=45600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter76.vtu at t=45600.0 s... DONE
+ #  t=46200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter77.vtu at t=46200.0 s... DONE
+ #  t=46800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter78.vtu at t=46800.0 s... DONE
+ #  t=47400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter79.vtu at t=47400.0 s... DONE
+ #  t=48000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter80.vtu at t=48000.0 s... DONE
+ #  t=48600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter81.vtu at t=48600.0 s... DONE
+ #  t=49200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter82.vtu at t=49200.0 s... DONE
+ #  t=49800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter83.vtu at t=49800.0 s... DONE
+ #  t=50400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter84.vtu at t=50400.0 s... DONE
+ #  t=51000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter85.vtu at t=51000.0 s... DONE
+ #  t=51600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter86.vtu at t=51600.0 s... DONE
+ #  t=52200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter87.vtu at t=52200.0 s... DONE
+ #  t=52800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter88.vtu at t=52800.0 s... DONE
+ #  t=53400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter89.vtu at t=53400.0 s... DONE
+ #  t=54000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter90.vtu at t=54000.0 s... DONE
+ #  t=54600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter91.vtu at t=54600.0 s... DONE
+ #  t=55200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter92.vtu at t=55200.0 s... DONE
+ #  t=55800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter93.vtu at t=55800.0 s... DONE
+ #  t=56400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter94.vtu at t=56400.0 s... DONE
+ #  t=57000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter95.vtu at t=57000.0 s... DONE
+ #  t=57600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter96.vtu at t=57600.0 s... DONE
+ #  t=58200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter97.vtu at t=58200.0 s... DONE
+ #  t=58800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter98.vtu at t=58800.0 s... DONE
+ #  t=59400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter99.vtu at t=59400.0 s... DONE
+ #  t=60000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter100.vtu at t=60000.0 s... DONE
+ #  t=60600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter101.vtu at t=60600.0 s... DONE
+ #  t=61200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter102.vtu at t=61200.0 s... DONE
+ #  t=61800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter103.vtu at t=61800.0 s... DONE
+ #  t=62400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter104.vtu at t=62400.0 s... DONE
+ #  t=63000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter105.vtu at t=63000.0 s... DONE
+ #  t=63600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter106.vtu at t=63600.0 s... DONE
+ #  t=64200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter107.vtu at t=64200.0 s... DONE
+ #  t=64800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter108.vtu at t=64800.0 s... DONE
+ #  t=65400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter109.vtu at t=65400.0 s... DONE
+ #  t=66000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter110.vtu at t=66000.0 s... DONE
+ #  t=66600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter111.vtu at t=66600.0 s... DONE
+ #  t=67200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter112.vtu at t=67200.0 s... DONE
+ #  t=67800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter113.vtu at t=67800.0 s... DONE
+ #  t=68400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter114.vtu at t=68400.0 s... DONE
+ #  t=69000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter115.vtu at t=69000.0 s... DONE
+ #  t=69600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter116.vtu at t=69600.0 s... DONE
+ #  t=70200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter117.vtu at t=70200.0 s... DONE
+ #  t=70800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter118.vtu at t=70800.0 s... DONE
+ #  t=71400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter119.vtu at t=71400.0 s... DONE
+ #  t=72000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter120.vtu at t=72000.0 s... DONE
+ #  t=72600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter121.vtu at t=72600.0 s... DONE
+ #  t=73200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter122.vtu at t=73200.0 s... DONE
+ #  t=73800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter123.vtu at t=73800.0 s... DONE
+ #  t=74400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter124.vtu at t=74400.0 s... DONE
+ #  t=75000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter125.vtu at t=75000.0 s... DONE
+ #  t=75600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter126.vtu at t=75600.0 s... DONE
+ #  t=76200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter127.vtu at t=76200.0 s... DONE
+ #  t=76800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter128.vtu at t=76800.0 s... DONE
+ #  t=77400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter129.vtu at t=77400.0 s... DONE
+ #  t=78000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter130.vtu at t=78000.0 s... DONE
+ #  t=78600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter131.vtu at t=78600.0 s... DONE
+ #  t=79200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter132.vtu at t=79200.0 s... DONE
+ #  t=79800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter133.vtu at t=79800.0 s... DONE
+ #  t=80400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter134.vtu at t=80400.0 s... DONE
+ #  t=81000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter135.vtu at t=81000.0 s... DONE
+ #  t=81600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter136.vtu at t=81600.0 s... DONE
+ #  t=82200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter137.vtu at t=82200.0 s... DONE
+ #  t=82800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter138.vtu at t=82800.0 s... DONE
+ #  t=83400.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter139.vtu at t=83400.0 s... DONE
+ #  t=84000.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter140.vtu at t=84000.0 s... DONE
+ #  t=84600.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter141.vtu at t=84600.0 s... DONE
+ #  t=85200.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter142.vtu at t=85200.0 s... DONE
+ #  t=85800.0
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter143.vtu at t=85800.0 s... DONE
+ #  t=86400.0
+18802.924375 seconds (25.78 G allocations: 873.028 GiB, 0.88% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.925471 seconds (23.42 G allocations: 794.849 GiB, 0.81% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.926398 seconds (25.83 G allocations: 878.591 GiB, 0.88% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.927452 seconds (25.70 G allocations: 874.883 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.928184 seconds (25.78 G allocations: 873.028 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.929428 seconds (25.83 G allocations: 874.573 GiB, 0.93% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.930486 seconds (25.78 G allocations: 873.028 GiB, 0.88% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.931791 seconds (25.93 G allocations: 890.951 GiB, 0.96% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.933510 seconds (25.74 G allocations: 870.865 GiB, 0.89% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.974575 seconds (25.87 G allocations: 875.499 GiB, 0.89% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.977662 seconds (25.78 G allocations: 875.810 GiB, 0.89% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.978599 seconds (25.74 G allocations: 869.629 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.978668 seconds (25.83 G allocations: 878.900 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.981090 seconds (25.87 G allocations: 876.736 GiB, 0.93% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.981071 seconds (25.78 G allocations: 877.355 GiB, 0.92% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.983802 seconds (25.78 G allocations: 881.064 GiB, 0.89% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.984743 seconds (25.78 G allocations: 873.028 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.984899 seconds (25.78 G allocations: 873.028 GiB, 0.93% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.986108 seconds (25.87 G allocations: 881.063 GiB, 0.92% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.988541 seconds (23.54 G allocations: 801.647 GiB, 0.84% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.988614 seconds (25.83 G allocations: 882.918 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.990385 seconds (25.78 G allocations: 871.792 GiB, 0.86% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.990745 seconds (23.50 G allocations: 801.338 GiB, 0.82% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.992792 seconds (25.70 G allocations: 870.865 GiB, 0.86% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.993517 seconds (25.78 G allocations: 874.573 GiB, 0.87% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.995053 seconds (25.74 G allocations: 870.865 GiB, 0.91% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.994984 seconds (25.74 G allocations: 870.865 GiB, 0.89% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.997154 seconds (25.78 G allocations: 873.028 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.997667 seconds (25.83 G allocations: 877.664 GiB, 0.89% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.998429 seconds (23.42 G allocations: 793.612 GiB, 0.80% gc time, 0.13% compilation time: <1% of which was recompilation)
+18802.998763 seconds (25.74 G allocations: 870.866 GiB, 0.87% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.000090 seconds (25.83 G allocations: 876.119 GiB, 0.90% gc time, 0.14% compilation time: <1% of which was recompilation)
+18803.002450 seconds (25.78 G allocations: 873.028 GiB, 0.89% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.003811 seconds (25.78 G allocations: 871.792 GiB, 0.85% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.004841 seconds (23.50 G allocations: 797.321 GiB, 0.80% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.007401 seconds (23.54 G allocations: 798.865 GiB, 0.84% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.007515 seconds (25.78 G allocations: 874.574 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.008192 seconds (25.78 G allocations: 874.574 GiB, 0.86% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.009915 seconds (25.74 G allocations: 870.865 GiB, 0.87% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.010595 seconds (25.78 G allocations: 885.392 GiB, 0.88% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.011909 seconds (25.83 G allocations: 874.573 GiB, 0.89% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.012700 seconds (25.83 G allocations: 874.573 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.013609 seconds (25.78 G allocations: 871.791 GiB, 0.90% gc time, 0.13% compilation time: <1% of which was recompilation)
+ # writing ./MMFSSP_sam_6/CompEuler/ref_MMF_SSP_sam/output/iter144.vtu at t=86400.0 s... DONE
+ # Solving ODE  ................................ DONE
+18803.025311 seconds (25.83 G allocations: 880.153 GiB, 0.90% gc time, 0.14% compilation time: <1% of which was recompilation)
+18803.014839 seconds (25.78 G allocations: 875.809 GiB, 0.89% gc time, 0.14% compilation time: <1% of which was recompilation)
+18803.018503 seconds (25.74 G allocations: 872.411 GiB, 0.85% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.018275 seconds (21.09 G allocations: 716.978 GiB, 0.70% gc time, 0.13% compilation time: <1% of which was recompilation)
+18803.016772 seconds (25.87 G allocations: 881.063 GiB, 0.91% gc time, 0.13% compilation time: <1% of which was recompilation)

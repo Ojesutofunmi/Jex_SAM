@@ -590,4 +590,5 @@ x265_jll = "dfaa095f-4041-5dcd-9319-2fabd8486b76"
 xkbcommon_jll = "d8fb68d0-12a3-5cfd-a85a-d49703b185fd"
 
 [compat]
+MPIPreferences = "0.1.11"
 UnicodePlots = "3.7.2"

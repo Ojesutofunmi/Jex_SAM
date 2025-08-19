@@ -1,0 +1,53 @@
+#!/bin/bash
+#SBATCH --time=200:00:00
+#SBATCH --ntasks=48
+#SBATCH --partition=bsudfq
+#SBATCH --job-name=ultracoarse
+#SBATCH --output=ultracoarse.txt
+
+source /etc/profile
+source ~/.bashrc
+
+# Jexpresso root directory
+export JEXPRESSO_HOME=/bsuhome/olayemiadeyemi/SAM/Jexpresso
+
+# Load necessary modules
+module load julia/1.11.2
+module load cuda11.8
+module load openmpi/gcc8/4.1.2
+
+# Navigate to Jexpresso home directory
+cd $JEXPRESSO_HOME
+
+julia --project -e 'using Pkg; Pkg.add("MPIPreferences")'
+julia --project -e 'using MPIPreferences; MPIPreferences.use_system_binary()'
+
+julia --project -e 'using Pkg; Pkg.instantiate();'
+
+
+# Clear the ARGS array and push new arguments
+#mpirun -np 144 julia --project=$JEXPRESSO_HOME -e 'push!(empty!(ARGS), "CompEuler", "squall_serial_resolution"); 
+#include("./src/Jexpresso.jl")'
+
+# Clear the ARGS array and push new arguments
+#mpirun -np 144 julia --project=$JEXPRESSO_HOME -e 'push!(empty!(ARGS), "CompEuler", "hill_squall"); 
+#include("./src/Jexpresso.jl")'
+
+#mpirun -np 48 julia --project=. -e 'push!(empty!(ARGS), "CompEuler", "squall_line_experiment"); 
+#include("./src/Jexpresso.jl")'
+
+mpirun -np 48 julia --project=/bsuhome/olayemiadeyemi/SAM/Jexpresso -e 'push!(empty!(ARGS), "CompEuler", "high"); 
+include("./src/Jexpresso.jl")'
+
+
+#mpirun -np 48 julia --project=/bsuhome/olayemiadeyemi/new_Jex/Jexpresso -e 'push!(empty!(ARGS), "CompEuler", "coarse"); 
+#include("./src/Jexpresso.jl")'
+
+#mpirun -np 192 julia --project=/bsuhome/olayemiadeyemi/new_Jex/Jexpresso -e 'push!(empty!(ARGS), "CompEuler", "hill_squall_line_2D"); 
+#include("./src/Jexpresso.jl")'
+
+#mpirun -np 48 julia --project=/bsuhome/olayemiadeyemi/SAM/Jexpresso -e 'push!(empty!(ARGS), "CompEuler", "hill"); 
+#include("./src/Jexpresso.jl")'
+
+#mpirun -np 96 julia --project=/bsuhome/olayemiadeyemi/new_Jex/Jexpresso -e 'push!(empty!(ARGS), "CompEuler", "match_cost"); 
+#include("./src/Jexpresso.jl")'

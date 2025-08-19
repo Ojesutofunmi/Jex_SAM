@@ -1,0 +1,35 @@
+#!/bin/bash
+#SBATCH --time=200:00:00
+#SBATCH --ntasks=8
+#SBATCH --partition=bsudfq
+#SBATCH --job-name=coarse_0_6
+#SBATCH --output=coarse_0_6.txt
+
+source /etc/profile
+source ~/.bashrc
+
+# Jexpresso root directory
+export JEXPRESSO_HOME=/bsuhome/olayemiadeyemi/SAM/Jexpresso
+
+# Load necessary modules
+module load julia/1.11.2
+module load cuda11.8
+module load openmpi/gcc8/4.1.2
+
+# Navigate to Jexpresso home directory
+cd $JEXPRESSO_HOME
+
+julia --project -e 'using Pkg; Pkg.add("MPIPreferences")'
+julia --project -e 'using MPIPreferences; MPIPreferences.use_system_binary()'
+
+julia --project -e 'using Pkg; Pkg.instantiate();'
+
+
+# Clear the ARGS array and push new arguments
+#mpirun -np 144 julia --project=$JEXPRESSO_HOME -e 'push!(empty!(ARGS), "CompEuler", "squall_serial_resolution"); 
+#include("./src/Jexpresso.jl")'
+
+mpirun -np 8 julia --project=/bsuhome/olayemiadeyemi/SAM/Jexpresso -e 'push!(empty!(ARGS), "CompEuler", "ref_coarse_mp=0"); 
+include("./src/Jexpresso.jl")'
+
+
